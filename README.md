@@ -8,7 +8,7 @@ A static personal portfolio website built with HTML, CSS, and JavaScript.
 - **About** (`about.html`): background, qualifications, and activities.
 - **Projects** (`projects.html`): placeholders for Project 1, Hour of Code, and Robotics.
 
-The page content is intentionally left for the owner to personalize. Replace the instructional placeholder text and image areas with your own information and project screenshots.
+The Home and About pages use the owner's details. Replace the remaining instructional prompts and project image areas with your own project information and screenshots.
 
 ## Project structure
 

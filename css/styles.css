@@ -252,15 +252,13 @@ h2 {
   gap: 42px;
 }
 
-.welcome-inner h2,
-.about-note h2 {
+.welcome-inner h2 {
   max-width: 330px;
   margin-bottom: 0;
   font-size: 1.75rem;
 }
 
-.welcome-inner > p,
-.about-note > p:last-child {
+.welcome-inner > p {
   margin-bottom: 0;
   color: var(--muted);
 }
@@ -312,24 +310,6 @@ h2 {
 .project-card-body > p:last-child {
   margin-bottom: 0;
   color: var(--muted);
-}
-
-.about-note {
-  display: grid;
-  align-items: center;
-  grid-template-columns: 0.7fr 1fr 1.1fr;
-  gap: 30px;
-  margin-top: 72px;
-  padding: 32px;
-  background: var(--mint);
-}
-
-.about-note .eyebrow {
-  margin-bottom: 0;
-}
-
-.about-note h2 {
-  font-size: 1.5rem;
 }
 
 .project-grid {
@@ -425,8 +405,7 @@ h2 {
     justify-self: start;
   }
 
-  .welcome-inner,
-  .about-note {
+  .welcome-inner {
     grid-template-columns: 1fr;
     gap: 18px;
   }
@@ -434,10 +413,6 @@ h2 {
   .about-grid,
   .project-grid {
     grid-template-columns: 1fr 1fr;
-  }
-
-  .about-note {
-    margin-top: 48px;
   }
 }
 
@@ -531,10 +506,6 @@ h2 {
 
   .card-number {
     margin-bottom: 20px;
-  }
-
-  .about-note {
-    padding: 24px;
   }
 
   .footer-inner {
