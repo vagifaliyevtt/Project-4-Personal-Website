@@ -6,9 +6,9 @@ A static personal portfolio website built with HTML, CSS, and JavaScript.
 
 - **Home** (`index.html`): introduction and profile photo placeholder.
 - **About** (`about.html`): background, qualifications, and activities.
-- **Projects** (`projects.html`): Logic Gates, Hour of Code, and Robotics projects with YouTube video previews.
+- **Projects** (`projects.html`): Logic Gates project with a YouTube video preview, plus placeholders for Hour of Code and Robotics.
 
-The Home and About pages use the owner's details. Replace the profile photo placeholder with your own image. All three project video previews link to YouTube.
+The Home and About pages use the owner's details. Replace the remaining project prompts and image areas with your own project information and screenshots. The Logic Gates video preview links to YouTube.
 
 ## Project structure
 
