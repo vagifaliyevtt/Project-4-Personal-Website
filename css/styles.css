@@ -205,13 +205,21 @@ h2 {
   text-underline-offset: 4px;
 }
 
+.portrait-frame {
+  width: min(100%, 350px);
+  aspect-ratio: 1;
+  justify-self: end;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
 .portrait-photo {
   display: block;
-  width: min(100%, 350px);
-  aspect-ratio: 3 / 4;
-  justify-self: end;
-  border-radius: 48% 48% 8px 8px;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+  object-position: center 45%;
+  transform: scale(1.5);
 }
 
 .project-image-placeholder small {
@@ -422,7 +430,7 @@ h2 {
     padding-block: 68px;
   }
 
-  .portrait-photo {
+  .portrait-frame {
     width: min(100%, 300px);
     justify-self: start;
   }
