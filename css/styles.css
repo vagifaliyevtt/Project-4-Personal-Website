@@ -11,6 +11,11 @@
   --line: #e8e7df;
   --mint: #e6eee8;
   --page-width: 1080px;
+  --pointer-x: 50vw;
+  --pointer-y: 45vh;
+  --pointer-trail-x: 50vw;
+  --pointer-trail-y: 45vh;
+  --pointer-glow-opacity: 0.28;
 }
 
 * {
@@ -26,13 +31,31 @@ body {
   margin: 0;
   background-color: var(--paper);
   background-image:
+    radial-gradient(220px circle at var(--pointer-x) var(--pointer-y), rgba(196, 92, 61, var(--pointer-glow-opacity)), transparent 74%),
+    radial-gradient(360px circle at var(--pointer-trail-x) var(--pointer-trail-y), rgba(94, 132, 108, 0.16), transparent 76%),
+    url("../images/portfolio-wallpaper.svg"),
     radial-gradient(ellipse at 12% 10%, rgba(196, 92, 61, 0.045), transparent 34rem),
     radial-gradient(ellipse at 88% 42%, rgba(94, 132, 108, 0.055), transparent 38rem),
     linear-gradient(180deg, #fcfbf8 0%, var(--paper) 52%, #f7f6f1 100%);
+  background-position: center, center, center, center, center, center;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+  background-size: auto, auto, cover, auto, auto, auto;
+  background-attachment: fixed;
+  animation: wallpaper-drift 30s ease-in-out infinite alternate;
   color: var(--ink);
   font-family: "DM Sans", sans-serif;
   font-size: 16px;
   line-height: 1.65;
+}
+
+@keyframes wallpaper-drift {
+  from {
+    background-position: center center, center center, center center, center center, center center, center center;
+  }
+
+  to {
+    background-position: center center, center center, calc(50% + 40px) calc(50% - 26px), center center, center center, center center;
+  }
 }
 
 a {
@@ -92,6 +115,16 @@ button:focus-visible {
   color: var(--accent);
 }
 
+.hero h1 span,
+.page-heading h1 span {
+  background-image: linear-gradient(110deg, var(--accent) 0%, var(--accent) 28%, #e59b71 36%, #f5ba82 43%, #fff7dd 50%, #f5ba82 57%, #e59b71 64%, var(--accent) 72%, var(--accent) 100%);
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: accent-shimmer 2.4s ease-in-out infinite alternate;
+}
+
 .site-nav {
   display: flex;
   align-items: center;
@@ -99,16 +132,21 @@ button:focus-visible {
 }
 
 .site-nav a {
+  position: relative;
   color: var(--muted);
   font-size: 0.92rem;
   font-weight: 600;
   text-decoration: none;
-  transition: color 160ms ease;
+  transition: color 160ms ease, transform 160ms ease;
 }
 
 .site-nav a:hover,
 .site-nav a[aria-current="page"] {
   color: var(--accent-dark);
+}
+
+.site-nav a:hover {
+  transform: translateY(-1px);
 }
 
 .menu-toggle {
@@ -156,6 +194,33 @@ h2 {
   margin-bottom: 20px;
   font-size: clamp(2.8rem, 6vw, 4.5rem);
   font-weight: 800;
+  animation: heading-arrive 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.page-heading h1 {
+  animation: heading-arrive 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes heading-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes accent-shimmer {
+  from {
+    background-position: 100% 50%;
+  }
+
+  to {
+    background-position: 0% 50%;
+  }
 }
 
 .intro-placeholder,
@@ -185,11 +250,12 @@ h2 {
   font-size: 0.92rem;
   font-weight: 700;
   text-decoration: none;
-  transition: background-color 160ms ease, transform 160ms ease;
+  transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
 
 .button:hover {
   transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(23, 35, 35, 0.13);
 }
 
 .button-primary {
@@ -202,11 +268,21 @@ h2 {
 }
 
 .text-link {
+  display: inline-block;
   color: var(--accent-dark);
   font-size: 0.92rem;
   font-weight: 700;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
+}
+
+.text-link span[aria-hidden="true"] {
+  display: inline-block;
+  transition: transform 160ms ease;
+}
+
+.text-link:hover span[aria-hidden="true"] {
+  transform: translateX(4px);
 }
 
 .portrait-frame {
@@ -215,6 +291,8 @@ h2 {
   justify-self: end;
   overflow: hidden;
   border-radius: 50%;
+  box-shadow: 0 12px 32px rgba(23, 35, 35, 0.08);
+  transition: box-shadow 240ms ease, transform 240ms ease;
 }
 
 .portrait-photo {
@@ -224,6 +302,17 @@ h2 {
   object-fit: cover;
   object-position: center 45%;
   transform: scale(1.5);
+  transition: filter 240ms ease, transform 400ms ease;
+}
+
+.portrait-frame:hover {
+  transform: translateY(-5px) scale(1.025);
+  box-shadow: 0 22px 44px rgba(23, 35, 35, 0.16);
+}
+
+.portrait-frame:hover .portrait-photo {
+  filter: saturate(1.08);
+  transform: scale(1.62);
 }
 
 .project-image-placeholder small {
@@ -281,6 +370,13 @@ h2 {
   padding: 30px;
   border: 1px solid var(--line);
   background: var(--surface);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.content-card:hover {
+  transform: translateY(-4px);
+  border-color: #d7d4c8;
+  box-shadow: 0 12px 28px rgba(23, 35, 35, 0.07);
 }
 
 .card-number {
@@ -314,6 +410,14 @@ h2 {
   overflow: hidden;
   border: 1px solid var(--line);
   background: var(--surface);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.project-card:hover,
+.project-card:focus-within {
+  transform: translateY(-5px);
+  border-color: #d7d4c8;
+  box-shadow: 0 16px 34px rgba(23, 35, 35, 0.1);
 }
 
 .project-video-preview {
@@ -330,11 +434,12 @@ h2 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 180ms ease;
+  transition: filter 240ms ease, transform 400ms ease;
 }
 
 .project-video-preview:hover img {
-  transform: scale(1.03);
+  filter: saturate(1.12);
+  transform: scale(1.06);
 }
 
 .video-play-button {
@@ -424,6 +529,11 @@ h2 {
   width: 19px;
   height: 19px;
   fill: currentColor;
+  transition: transform 180ms ease;
+}
+
+.repo-link:hover svg {
+  transform: rotate(-8deg) scale(1.1);
 }
 
 @media (max-width: 760px) {
@@ -472,6 +582,12 @@ h2 {
     border-radius: 4px;
     background: transparent;
     cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease;
+  }
+
+  .menu-toggle:hover {
+    border-color: var(--accent);
+    background: #f2e9e2;
   }
 
   .menu-toggle span {
@@ -552,6 +668,11 @@ h2 {
   *::before,
   *::after {
     scroll-behavior: auto !important;
+    animation: none !important;
     transition-duration: 0.01ms !important;
+  }
+
+  :root {
+    --pointer-glow-opacity: 0;
   }
 }

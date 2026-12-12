@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <radialGradient id="sun-glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 380 -500 0 1260 160)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DCA77C" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#DCA77C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hill-wash" x1="800" x2="800" y1="500" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DCE7DE" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#DCE7DE" stop-opacity=".02"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#sun-glow)"/>
+  <circle cx="1260" cy="190" r="82" fill="#D9A675" fill-opacity=".09"/>
+  <path d="M0 620C240 550 390 560 620 635s395 75 610-8 255-82 370-47v420H0V620Z" fill="url(#hill-wash)"/>
+  <g stroke="#82968A" stroke-linecap="round" stroke-opacity=".13" stroke-width="2">
+    <path d="M-60 670c210-94 430-100 660-20 240 84 430 84 640-8 170-74 300-82 430-38"/>
+    <path d="M-60 705c210-94 430-100 660-20 240 84 430 84 640-8 170-74 300-82 430-38"/>
+    <path d="M-60 740c210-94 430-100 660-20 240 84 430 84 640-8 170-74 300-82 430-38"/>
+    <path d="M-60 775c210-94 430-100 660-20 240 84 430 84 640-8 170-74 300-82 430-38"/>
+    <path d="M-60 810c210-94 430-100 660-20 240 84 430 84 640-8 170-74 300-82 430-38"/>
+  </g>
+  <g stroke="#C45C3D" stroke-linecap="round" stroke-opacity=".12" stroke-width="2">
+    <circle cx="1260" cy="190" r="112"/>
+    <circle cx="1260" cy="190" r="146"/>
+  </g>
+</svg>

@@ -9,6 +9,7 @@ A static personal portfolio website built with HTML, CSS, and JavaScript.
 - **Projects** (`projects.html`): Logic Gates, Hour of Code, and Robotics projects with YouTube video previews.
 
 The Home and About pages use the owner's details. Project video previews link to YouTube.
+The site also has a gently animated local SVG wallpaper that responds to pointer movement, animated page headings, and hover effects. Motion is reduced for visitors whose system accessibility settings request reduced motion.
 
 ## Project structure
 
