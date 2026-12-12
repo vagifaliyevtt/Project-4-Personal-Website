@@ -205,38 +205,18 @@ h2 {
   text-underline-offset: 4px;
 }
 
-.portrait-placeholder {
-  display: flex;
+.portrait-photo {
+  display: block;
   width: min(100%, 350px);
-  aspect-ratio: 0.9;
-  align-items: center;
+  aspect-ratio: 3 / 4;
   justify-self: end;
-  justify-content: center;
-  flex-direction: column;
-  gap: 8px;
-  border: 1px dashed #9caea3;
   border-radius: 48% 48% 8px 8px;
-  background: var(--mint);
-  color: #435b4c;
-  font-weight: 700;
-  text-align: center;
+  object-fit: cover;
 }
 
-.portrait-placeholder small,
 .project-image-placeholder small {
   color: var(--muted);
   font-size: 0.78rem;
-  font-weight: 400;
-}
-
-.portrait-icon {
-  display: grid;
-  width: 42px;
-  height: 42px;
-  place-items: center;
-  border: 1px solid #91a396;
-  border-radius: 50%;
-  font-size: 1.5rem;
   font-weight: 400;
 }
 
@@ -442,7 +422,7 @@ h2 {
     padding-block: 68px;
   }
 
-  .portrait-placeholder {
+  .portrait-photo {
     width: min(100%, 300px);
     justify-self: start;
   }
